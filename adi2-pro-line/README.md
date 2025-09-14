@@ -1,0 +1,1 @@
+Install the add-on, configure MIDI Port Hint if needed, and open the Web UI.

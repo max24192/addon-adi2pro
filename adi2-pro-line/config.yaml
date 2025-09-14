@@ -1,0 +1,37 @@
+name: "ADI-2 Pro Line Out"
+version: "0.1.0"
+slug: "adi2_pro_line"
+description: "Control RME ADI-2 Pro (Line Out) via USB-MIDI SysEx"
+url: "https://github.com/max24192/adi2pro-addon"
+arch: [ aarch64, armv7, amd64 ]
+startup: application
+boot: auto
+
+image: "ghcr.io/yourname/adi2-pro-line-{arch}"
+
+devices:
+  - /dev/snd
+usb: true
+udev: true
+apparmor: true
+audio: false
+
+ingress: true
+ingress_port: 8091
+panel_icon: "mdi:equalizer"
+panel_title: "ADI-2 Pro Line"
+
+options:
+  midi_port_hint: "ADI"
+  device_id: 0x72
+  log_level: "info"
+  startup_volume_db: -10.0
+schema:
+  midi_port_hint: str
+  device_id: int
+  log_level: list(info|debug|warning|error)
+  startup_volume_db: float|null
+
+map:
+  - type: addon_config
+    read_only: false
